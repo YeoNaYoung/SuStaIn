@@ -1,0 +1,59 @@
+# --- data never belongs in this repository ---
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.pkl
+*.pickle
+*.npz
+*.npy
+*.mgz
+*.nii
+*.nii.gz
+*.stats
+*.xfm
+*.dcm
+*.PAR
+*.REC
+data/
+tables/
+fits/
+fit_*/
+recon/
+examples/synthetic/
+# --- results ---
+results/
+outputs/
+figures/
+pickle_files/
+results.json
+report.md
+cv_result.json
+input_meta.json
+posthoc_*.json
+exclusion_log.json
+rh_aparc_audit.json
+*.png
+*.tif
+*.tiff
+*.log
+*.docx
+*.pptx
+*.hwpx
+*.zip
+# --- local configuration with real paths ---
+configs/*.local.json
+.env
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+build/
+dist/
+# --- editors, agents ---
+.vscode/
+.idea/
+.claude/
+.claude-flow/

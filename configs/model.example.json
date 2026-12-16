@@ -1,0 +1,298 @@
+{
+  "name": "example_structural_sustain",
+  "description": "13 regional volumes (6 cortical lobe sums, 7 bilateral subcortical means), W-scored in the control group",
+  "reference": "Young AL et al. Nat Commun 2018;9:4273",
+  "data": {
+    "base_dir": "../examples/synthetic",
+    "id_column": "subject_id",
+    "tables": {
+      "primary": "tables/clinical_analysed.csv",
+      "cortical": "tables/cortical.csv",
+      "subcortical": "tables/subcortical_peel.csv"
+    }
+  },
+  "cohort_filter": {
+    "source": "primary",
+    "require_nonnull": [
+      "Attention_z",
+      "Language_z",
+      "Visuospatial_z",
+      "Memory_z",
+      "Frontal_z"
+    ]
+  },
+  "labels": {
+    "source": "primary",
+    "target_column": "target",
+    "control_value": 0,
+    "disease_value": 2,
+    "reclassify_to_control": [],
+    "drop_unlabeled": true
+  },
+  "features": [
+    {
+      "name": "Frontal_lobe",
+      "source": "cortical",
+      "columns": [
+        "lh_superiorfrontal_GrayVol",
+        "rh_superiorfrontal_GrayVol",
+        "lh_rostralmiddlefrontal_GrayVol",
+        "rh_rostralmiddlefrontal_GrayVol",
+        "lh_caudalmiddlefrontal_GrayVol",
+        "rh_caudalmiddlefrontal_GrayVol",
+        "lh_parsopercularis_GrayVol",
+        "rh_parsopercularis_GrayVol",
+        "lh_parstriangularis_GrayVol",
+        "rh_parstriangularis_GrayVol",
+        "lh_parsorbitalis_GrayVol",
+        "rh_parsorbitalis_GrayVol",
+        "lh_lateralorbitofrontal_GrayVol",
+        "rh_lateralorbitofrontal_GrayVol",
+        "lh_medialorbitofrontal_GrayVol",
+        "rh_medialorbitofrontal_GrayVol",
+        "lh_precentral_GrayVol",
+        "rh_precentral_GrayVol",
+        "lh_paracentral_GrayVol",
+        "rh_paracentral_GrayVol",
+        "lh_frontalpole_GrayVol",
+        "rh_frontalpole_GrayVol"
+      ],
+      "reduce": "sum"
+    },
+    {
+      "name": "Temporal_lobe",
+      "source": "cortical",
+      "columns": [
+        "lh_superiortemporal_GrayVol",
+        "rh_superiortemporal_GrayVol",
+        "lh_middletemporal_GrayVol",
+        "rh_middletemporal_GrayVol",
+        "lh_inferiortemporal_GrayVol",
+        "rh_inferiortemporal_GrayVol",
+        "lh_bankssts_GrayVol",
+        "rh_bankssts_GrayVol",
+        "lh_fusiform_GrayVol",
+        "rh_fusiform_GrayVol",
+        "lh_transversetemporal_GrayVol",
+        "rh_transversetemporal_GrayVol",
+        "lh_entorhinal_GrayVol",
+        "rh_entorhinal_GrayVol",
+        "lh_temporalpole_GrayVol",
+        "rh_temporalpole_GrayVol",
+        "lh_parahippocampal_GrayVol",
+        "rh_parahippocampal_GrayVol"
+      ],
+      "reduce": "sum"
+    },
+    {
+      "name": "Parietal_lobe",
+      "source": "cortical",
+      "columns": [
+        "lh_superiorparietal_GrayVol",
+        "rh_superiorparietal_GrayVol",
+        "lh_inferiorparietal_GrayVol",
+        "rh_inferiorparietal_GrayVol",
+        "lh_supramarginal_GrayVol",
+        "rh_supramarginal_GrayVol",
+        "lh_postcentral_GrayVol",
+        "rh_postcentral_GrayVol",
+        "lh_precuneus_GrayVol",
+        "rh_precuneus_GrayVol"
+      ],
+      "reduce": "sum"
+    },
+    {
+      "name": "Occipital_lobe",
+      "source": "cortical",
+      "columns": [
+        "lh_lateraloccipital_GrayVol",
+        "rh_lateraloccipital_GrayVol",
+        "lh_lingual_GrayVol",
+        "rh_lingual_GrayVol",
+        "lh_cuneus_GrayVol",
+        "rh_cuneus_GrayVol",
+        "lh_pericalcarine_GrayVol",
+        "rh_pericalcarine_GrayVol"
+      ],
+      "reduce": "sum"
+    },
+    {
+      "name": "Cingulate",
+      "source": "cortical",
+      "columns": [
+        "lh_rostralanteriorcingulate_GrayVol",
+        "rh_rostralanteriorcingulate_GrayVol",
+        "lh_caudalanteriorcingulate_GrayVol",
+        "rh_caudalanteriorcingulate_GrayVol",
+        "lh_posteriorcingulate_GrayVol",
+        "rh_posteriorcingulate_GrayVol",
+        "lh_isthmuscingulate_GrayVol",
+        "rh_isthmuscingulate_GrayVol"
+      ],
+      "reduce": "sum"
+    },
+    {
+      "name": "Insula",
+      "source": "cortical",
+      "columns": [
+        "lh_insula_GrayVol",
+        "rh_insula_GrayVol"
+      ],
+      "reduce": "sum"
+    },
+    {
+      "name": "Accumbens_vol",
+      "source": "subcortical",
+      "left": "Left-Accumbens-area",
+      "right": "Right-Accumbens-area",
+      "reduce": "mean"
+    },
+    {
+      "name": "Amygdala_vol",
+      "source": "subcortical",
+      "left": "Left-Amygdala",
+      "right": "Right-Amygdala",
+      "reduce": "mean"
+    },
+    {
+      "name": "Caudate_vol",
+      "source": "subcortical",
+      "left": "Left-Caudate",
+      "right": "Right-Caudate",
+      "reduce": "mean"
+    },
+    {
+      "name": "Hippocampus_vol",
+      "source": "subcortical",
+      "left": "Left-Hippocampus",
+      "right": "Right-Hippocampus",
+      "reduce": "mean"
+    },
+    {
+      "name": "Pallidum_vol",
+      "source": "subcortical",
+      "left": "Left-Pallidum",
+      "right": "Right-Pallidum",
+      "reduce": "mean"
+    },
+    {
+      "name": "Putamen_vol",
+      "source": "subcortical",
+      "left": "Left-Putamen",
+      "right": "Right-Putamen",
+      "reduce": "mean"
+    },
+    {
+      "name": "Thalamus_vol",
+      "source": "subcortical",
+      "left": "Left-Thalamus-Proper",
+      "right": "Right-Thalamus-Proper",
+      "reduce": "mean"
+    }
+  ],
+  "normalization": {
+    "method": "wscore",
+    "sign_convention": "atrophy_positive",
+    "covariates": [
+      {
+        "name": "age",
+        "source": "primary",
+        "column": "age"
+      },
+      {
+        "name": "sex",
+        "source": "primary",
+        "column": "sex"
+      },
+      {
+        "name": "edu",
+        "source": "primary",
+        "column": "edu"
+      },
+      {
+        "name": "eTIV",
+        "source": "subcortical",
+        "column": "eTIV_talairach"
+      }
+    ]
+  },
+  "sustain": {
+    "model": "zscore",
+    "z_vals": [
+      1,
+      2,
+      3
+    ],
+    "z_max": 5,
+    "n_startpoints": 25,
+    "n_s_max": 4,
+    "cv_mcmc": 15000,
+    "main_mcmc": 50000,
+    "n_folds": 10,
+    "seed": 42,
+    "use_parallel_startpoints": true,
+    "fast": {
+      "n_startpoints": 2,
+      "n_s_max": 2,
+      "cv_mcmc": 200,
+      "main_mcmc": 300,
+      "n_folds": 2
+    }
+  },
+  "stratify_by": [
+    "site",
+    "target_binary"
+  ],
+  "validation": {
+    "primary_endpoint": {
+      "metric": "crossfold_kendall_tau",
+      "threshold": 0.7
+    },
+    "external_validity": [
+      "MMSE",
+      "CDR_global",
+      "CDR_SB"
+    ]
+  },
+  "output": {
+    "dir": "fit_example",
+    "dataset_name": "EXAMPLE",
+    "passthrough_columns": [
+      "site",
+      "target_binary",
+      "MMSE",
+      "CDR_global",
+      "CDR_SB"
+    ]
+  },
+  "posthoc": {
+    "group_column": "target_yf",
+    "severity_columns": [
+      "MMSE",
+      "CDR_global",
+      "CDR_SB"
+    ],
+    "domain_table": "primary",
+    "domain_columns": {
+      "Attention": "Attention_z",
+      "Language": "Language_z",
+      "Visuospatial": "Visuospatial_z",
+      "Memory": "Memory_z",
+      "Frontal": "Frontal_z"
+    },
+    "onset": {
+      "bandwidth": 3.0,
+      "impaired_below": -1.5,
+      "min_n_eff": 10,
+      "proportion": 0.5
+    }
+  },
+  "viz": {
+    "group_labels": {
+      "0": "CU",
+      "1": "MCI",
+      "2": "Dementia"
+    },
+    "subtype_names": {}
+  }
+}

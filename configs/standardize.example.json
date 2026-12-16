@@ -1,0 +1,15 @@
+{
+  "_comment": "Paths are relative to base_dir, and base_dir is relative to this file. Point them at your own data.",
+  "base_dir": "../examples/synthetic",
+  "manifest": "manifest.csv",
+  "clinical_table": "clinical.csv",
+  "output_dir": "tables",
+  "etiv_range_mm3": [800000, 2500000],
+  "caudate_peel": {"n_pass": 2},
+  "rh_stats_dir": null,
+  "allow_rh_mismatch": false,
+  "exclusions": [
+    {"name": "MCI record with global CDR 0",
+     "all": [{"column": "diagnosis_code", "equals": 3}, {"column": "CDR_global", "equals": 0}]}
+  ]
+}

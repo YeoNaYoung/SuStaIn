@@ -1,0 +1,504 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "strucsustain model config",
+  "type": "object",
+  "required": [
+    "name",
+    "data",
+    "cohort_filter",
+    "labels",
+    "features",
+    "normalization",
+    "sustain",
+    "validation",
+    "output"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "reference": {
+      "type": "string"
+    },
+    "data": {
+      "type": "object",
+      "required": [
+        "tables"
+      ],
+      "properties": {
+        "base_dir": {
+          "type": "string"
+        },
+        "id_column": {
+          "type": "string"
+        },
+        "tables": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "cohort_filter": {
+      "type": "object",
+      "required": [
+        "source"
+      ],
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "require_nonnull": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "labels": {
+      "type": "object",
+      "required": [
+        "source",
+        "target_column",
+        "control_value",
+        "disease_value"
+      ],
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "target_column": {
+          "type": "string"
+        },
+        "control_value": {
+          "type": "number"
+        },
+        "disease_value": {
+          "type": "number"
+        },
+        "reclassify_to_control": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "column",
+              "equals"
+            ],
+            "properties": {
+              "column": {
+                "type": "string"
+              },
+              "equals": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    },
+    "features": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "source"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "reduce": {
+            "enum": [
+              "mean",
+              "sum",
+              "single"
+            ]
+          },
+          "left": {
+            "type": "string"
+          },
+          "right": {
+            "type": "string"
+          },
+          "column": {
+            "type": "string"
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "normalization": {
+      "type": "object",
+      "required": [
+        "method",
+        "covariates"
+      ],
+      "properties": {
+        "method": {
+          "enum": [
+            "wscore"
+          ]
+        },
+        "sign_convention": {
+          "enum": [
+            "atrophy_positive",
+            "none"
+          ]
+        },
+        "covariates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "source",
+              "column"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string"
+              },
+              "column": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "sustain": {
+      "type": "object",
+      "required": [
+        "model",
+        "z_vals",
+        "z_max",
+        "n_startpoints",
+        "n_s_max",
+        "cv_mcmc",
+        "main_mcmc",
+        "n_folds",
+        "seed"
+      ],
+      "properties": {
+        "model": {
+          "enum": [
+            "zscore"
+          ]
+        },
+        "z_vals": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 1
+        },
+        "z_max": {
+          "type": "number"
+        },
+        "n_startpoints": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "n_s_max": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cv_mcmc": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "main_mcmc": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "n_folds": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "use_parallel_startpoints": {
+          "type": "boolean"
+        },
+        "fast": {
+          "type": "object"
+        }
+      }
+    },
+    "stratify_by": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "validation": {
+      "type": "object",
+      "required": [
+        "primary_endpoint"
+      ],
+      "properties": {
+        "primary_endpoint": {
+          "type": "object",
+          "required": [
+            "metric",
+            "threshold"
+          ],
+          "properties": {
+            "metric": {
+              "type": "string"
+            },
+            "threshold": {
+              "type": "number"
+            }
+          }
+        },
+        "external_validity": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "output": {
+      "type": "object",
+      "required": [
+        "dir",
+        "dataset_name"
+      ],
+      "properties": {
+        "dir": {
+          "type": "string"
+        },
+        "dataset_name": {
+          "type": "string"
+        },
+        "passthrough_columns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "bundle": {
+          "type": "object",
+          "description": "Deliverables-bundle stage. dir = subfolder under output.dir.",
+          "properties": {
+            "dir": {
+              "type": "string"
+            }
+          }
+        },
+        "slides": {
+          "type": "object",
+          "description": "Slides-stage output location. dir = subfolder under output.dir.",
+          "properties": {
+            "dir": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "description": "Optional one-page SUMMARY overrides.",
+      "properties": {
+        "caveats": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Interpretation guardrails; if absent, sensible defaults are derived from results."
+        }
+      }
+    },
+    "slides": {
+      "type": "object",
+      "description": "Optional presentation content. Data slides are auto-built from results.json; these keys add narrative/prose and styling.",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "footer": {
+          "type": "string"
+        },
+        "filename": {
+          "type": "string",
+          "description": "output stem (default '<name>_slides')"
+        },
+        "title_notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "caveats": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "deck": {
+          "type": "string",
+          "description": "path to an external narrative-deck JSON, resolved relative to the config file"
+        },
+        "extra_slides": {
+          "type": "array",
+          "description": "Inline narrative slides. position = after_title | before_caveats | end.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "layout": {
+                "enum": [
+                  "title",
+                  "bullets",
+                  "two_col",
+                  "table",
+                  "figure"
+                ]
+              },
+              "position": {
+                "enum": [
+                  "after_title",
+                  "before_caveats",
+                  "end"
+                ]
+              },
+              "bullets": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "figure": {
+                "type": "string"
+              },
+              "table": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "plot": {
+      "type": "object",
+      "description": "Optional positional-variance-diagram layout. All keys optional; defaults auto-size to avoid label overlap.",
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "biomarker_labels": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "x_axis_label": {
+          "type": "string"
+        },
+        "stage_label": {
+          "type": "string"
+        },
+        "stage_interval": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "separate_subtypes": {
+          "type": "boolean"
+        },
+        "figsize": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "title_font_size": {
+          "type": "number"
+        },
+        "label_font_size": {
+          "type": "number"
+        },
+        "stage_font_size": {
+          "type": "number"
+        },
+        "stage_rot": {
+          "type": "number"
+        },
+        "label_rot": {
+          "type": "number"
+        },
+        "subtype_titles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "comparison": {
+      "type": "object",
+      "description": "Optional reference-protocol comparison rendered as a report table.",
+      "properties": {
+        "reference_label": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "aspect": {
+                "type": "string"
+              },
+              "reference": {
+                "type": "string"
+              },
+              "ours": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
